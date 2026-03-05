@@ -91,6 +91,7 @@ class Dialects(str, Enum):
     FABRIC = "fabric"
     HIVE = "hive"
     MATERIALIZE = "materialize"
+    MAXCOMPUTE = "maxcompute"
     MYSQL = "mysql"
     ORACLE = "oracle"
     POSTGRES = "postgres"
@@ -308,7 +309,7 @@ class _Dialect(type):
             klass.generator_class.TRY_SUPPORTED = False
             klass.generator_class.SUPPORTS_UESCAPE = False
 
-        if enum not in ("", "databricks", "hive", "spark", "spark2"):
+        if enum not in ("", "databricks", "hive", "maxcompute", "spark", "spark2"):
             modifier_transforms = klass.generator_class.AFTER_HAVING_MODIFIER_TRANSFORMS.copy()
             for modifier in ("cluster", "distribute", "sort"):
                 modifier_transforms.pop(modifier, None)

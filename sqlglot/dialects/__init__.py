@@ -79,6 +79,7 @@ DIALECTS = [
     "Fabric",
     "Hive",
     "Materialize",
+    "MaxCompute",
     "MySQL",
     "Oracle",
     "Postgres",

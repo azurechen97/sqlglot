@@ -219,6 +219,10 @@ class EmptyProperty(Property):
     arg_types = {}
 
 
+class LifecycleProperty(Property):
+    arg_types = {"this": True}
+
+
 class LikeProperty(Property):
     arg_types = {"this": True, "expressions": False}
 
